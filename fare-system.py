@@ -18,11 +18,11 @@ class Vehicle(ABC):
         self.__plate_number = plate_number
 
     def get_capacity(self):
-        return self._capacity
+        return self.__capacity
 
     def set_capacity(self, capacity):
         if isinstance(capacity, int) and not isinstance(capacity, bool) and capacity > 0:
-            self._capacity = capacity
+            self.__capacity = capacity
         else:
             print("Invalid capacity.")
 
@@ -55,7 +55,8 @@ class Jeepney(Vehicle):
 
     def describe(self):
         return f"Jeepney {self.get_plate_number()} | Route: {self.__route} | Seats: {self.get_capacity()}"
-        
+
+
 # ===== Tricycle class (Developer B) =====
 
 class Tricycle(Vehicle):
@@ -77,4 +78,14 @@ class Tricycle(Vehicle):
     def describe(self):
         return f"Tricycle {self.get_plate_number()} | Barangay: {self.__barangay} | Seats: {self.get_capacity()}"
 
+
 # ===== Test code (Part 6 only) =====
+
+jeep = Jeepney("NXT 4521", 22, "Cubao - Quiapo")
+trike = Tricycle("TRX 108", 3, "San Isidro")
+print(jeep.describe())
+print(f"Jeepney fare, 3 km: {jeep.compute_fare(3):.2f}")
+print(f"Jeepney fare, 10 km: {jeep.compute_fare(10):.2f}")
+print(trike.describe())
+print(f"Tricycle fare, 2 km: {trike.compute_fare(2):.2f}")
+print(f"Tricycle fare, 5 km: {trike.compute_fare(5):.2f}")
