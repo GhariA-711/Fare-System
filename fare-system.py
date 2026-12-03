@@ -89,3 +89,4 @@ print(f"Jeepney fare, 10 km: {jeep.compute_fare(10):.2f}")
 print(trike.describe())
 print(f"Tricycle fare, 2 km: {trike.compute_fare(2):.2f}")
 print(f"Tricycle fare, 5 km: {trike.compute_fare(5):.2f}")
+
